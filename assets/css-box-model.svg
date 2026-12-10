@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
+<title id="title">CSS Box Model</title><desc id="desc">Nested regions: margin, border, padding, content, with definitions.</desc>
+<rect width="1000" height="460" rx="14" fill="#fff"/>
+<rect x="18" y="26" width="604" height="408" rx="22" fill="#f0dafe" stroke="#8e36bf" stroke-width="4" stroke-dasharray="13 9"/>
+<rect x="65" y="82" width="505" height="310" rx="10" fill="#ffe16d" stroke="#634119" stroke-width="3"/>
+<rect x="101" y="130" width="432" height="228" rx="9" fill="#baf6b6" stroke="#245d31" stroke-width="3"/>
+<rect x="144" y="185" width="350" height="135" rx="9" fill="#bce7ff" stroke="#16558f" stroke-width="3"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#141414" text-anchor="middle" font-weight="700">
+<text x="320" y="64" font-size="27">Margin</text><text x="320" y="112" font-size="27">Border</text><text x="320" y="163" font-size="27">Padding</text><text x="319" y="231" font-size="30">Content</text>
+</g><g font-family="Arial,Helvetica,sans-serif" fill="#171717" text-anchor="middle"><text x="319" y="262" font-size="21">width × height</text><text x="319" y="289" font-size="18">(e.g., 300px × 150px)</text></g>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="688" y="6" width="296" height="90" rx="16" fill="#f3e1ff" stroke="#9837bb" stroke-width="2.5"/><text x="707" y="35" font-size="24" font-weight="700">Margin</text><text x="707" y="58" font-size="16">Space outside the border.</text><text x="707" y="78" font-size="16">Separates nearby elements.</text>
+<rect x="688" y="112" width="296" height="91" rx="16" fill="#fff4cc" stroke="#bc8610" stroke-width="2.5"/><text x="707" y="141" font-size="24" font-weight="700">Border</text><text x="707" y="164" font-size="16">Edge around padding</text><text x="707" y="184" font-size="16">and content.</text>
+<rect x="688" y="220" width="296" height="91" rx="16" fill="#e2ffdd" stroke="#318d3c" stroke-width="2.5"/><text x="707" y="249" font-size="24" font-weight="700">Padding</text><text x="707" y="272" font-size="16">Space between content</text><text x="707" y="292" font-size="16">and border.</text>
+<rect x="688" y="328" width="296" height="121" rx="16" fill="#e0f3ff" stroke="#1667ab" stroke-width="2.5"/><text x="707" y="357" font-size="24" font-weight="700">Content</text><text x="707" y="380" font-size="16">Actual text, images, etc.</text><text x="707" y="401" font-size="16">Has width and height.</text>
+</g>
+<g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M688 51 H648 L615 51" stroke="#8e36bf"/><path d="M625 40 L614 51 L625 62" stroke="#8e36bf"/>
+<path d="M688 157 H598 L556 157" stroke="#9a6a07"/><path d="M568 146 L555 157 L568 168" stroke="#9a6a07"/>
+<path d="M688 263 H575 L523 263" stroke="#27833a"/><path d="M535 252 L522 263 L535 274" stroke="#27833a"/>
+<path d="M688 388 L539 336 L483 300" stroke="#1667ab"/><path d="M496 299 L482 300 L487 313" stroke="#1667ab"/>
+</g></svg>
