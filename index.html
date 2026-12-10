@@ -133,6 +133,17 @@ header nav{max-width:100%;min-width:0}
 .code-explanation>strong{display:block;margin-bottom:4px;color:var(--ink)}
 .code-explanation ul{margin:0;padding-left:20px}
 .code-explanation li{margin:3px 0}
+
+/* Compact CSS Box Model illustration below explanation, beside code */
+.box-model-note{border-top:1px solid var(--line);padding:10px 0}
+.box-model-explain h4{margin:0 0 4px;font-size:15px;color:var(--accent)}
+.box-model-explain p{margin:0 0 10px}
+.box-model-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.box-model-figure{margin:0;min-width:0}
+.box-model-figure img{display:block;width:100%;height:auto;border-radius:8px}
+.box-model-figure figcaption{font-size:11px;color:var(--muted);margin-top:3px;text-align:center}
+.box-model-pair .codes{display:block;margin:0;min-width:0}
+@media(max-width:650px){.box-model-pair{grid-template-columns:1fr}.box-model-figure{max-width:440px}}
 </style><script>
 /* **********************************************
      Begin prism-core.js
@@ -2137,7 +2148,13 @@ function linkedText(raw,currentTitle=''){
   }
   return result+esc(value.slice(last));
 }
-function concepts(r){const boxImage = current==='CSS' && r.t==='What is the CSS Box Model?' ? '<figure class="box-model-figure"><img src="assets/css-box-model.svg" alt="CSS box model diagram showing margin, border, padding, and content" loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px"><figcaption>CSS Box Model: Margin → Border → Padding → Content</figcaption></figure>' : '';return boxImage+(!r.noIntro && r.d ? `<p class="intro">${linkedText(r.d,r.t)}</p>` : '')+r.groups.map(g=>`<div class="concept ${g.codes.length!==1?'wide':''}"><div><h4>${linkedText(g.title,r.t)}</h4>${g.desc?`<p>${linkedText(g.desc,r.t)}</p>`:''}${g.bullets.length?`<ul>${g.bullets.map(b=>`<li>${r.t==='JavaScript Array Methods' && b.includes('() — ') ? '<strong>'+linkedText(b.split(' — ')[0],r.t)+'</strong> — '+linkedText(b.split(' — ').slice(1).join(' — '),r.t) : linkedText(b,r.t)}</li>`).join('')}</ul>`:''}</div>${g.codes.length?codeBlocks(g.codes):''}${current==='JS Problems' && g.afterCode?.length ? `<div class="code-explanation"><strong>Explanation</strong><ul>${g.afterCode.map(point=>`<li>${linkedText(point,r.t)}</li>`).join('')}</ul></div>` : ''}<div class="section-index-nav"><a class="back" href="#index">↑ Back to Index</a><a class="back" href="#index">↑ Back to Index</a></div></div>`).join('');}
+function concepts(r){
+if(current==='CSS' && r.t==='What is the CSS Box Model?'){
+  const g=r.groups[0];
+  return (r.d?'<p class="intro">'+linkedText(r.d,r.t)+'</p>':'')+
+    '<div class="box-model-note"><div class="box-model-explain"><h4>'+linkedText(g.title,r.t)+'</h4><p>'+linkedText(g.desc,r.t)+'</p></div><div class="box-model-pair"><figure class="box-model-figure"><img src="assets/css-box-model.svg" alt="CSS box model diagram showing content, padding, border and margin" loading="lazy"><figcaption>CSS Box Model</figcaption></figure>'+codeBlocks(g.codes)+'</div></div>';
+}
+return (!r.noIntro && r.d ? `<p class="intro">${linkedText(r.d,r.t)}</p>` : '')+r.groups.map(g=>`<div class="concept ${g.codes.length!==1?'wide':''}"><div><h4>${linkedText(g.title,r.t)}</h4>${g.desc?`<p>${linkedText(g.desc,r.t)}</p>`:''}${g.bullets.length?`<ul>${g.bullets.map(b=>`<li>${r.t==='JavaScript Array Methods' && b.includes('() — ') ? '<strong>'+linkedText(b.split(' — ')[0],r.t)+'</strong> — '+linkedText(b.split(' — ').slice(1).join(' — '),r.t) : linkedText(b,r.t)}</li>`).join('')}</ul>`:''}</div>${g.codes.length?codeBlocks(g.codes):''}${current==='JS Problems' && g.afterCode?.length ? `<div class="code-explanation"><strong>Explanation</strong><ul>${g.afterCode.map(point=>`<li>${linkedText(point,r.t)}</li>`).join('')}</ul></div>` : ''}<div class="section-index-nav"><a class="back" href="#index">↑ Back to Index</a><a class="back" href="#index">↑ Back to Index</a></div></div>`).join('');}
 
 function render(){ $('heading').textContent=current+' Notes';let js=true;$('search').hidden=false;let term=$('search').value.toLowerCase();let sets={'HTML':htmlNotes,'CSS':cssNotes,'JavaScript':data,'JS Problems':problems,'ReactJS':reactNotes,'TypeScript':tsNotes,'Testing':testNotes};let items=sets[current].map((r,i)=>({...r,i})).filter(r=>JSON.stringify(r).toLowerCase().includes(term));$('status').hidden=js;$('status').textContent='';$('links').innerHTML=items.map(r=>`<li value="${r.i+1}"><a href="#q${r.i+1}">${esc(r.t)}</a></li>`).join('');$('answers').innerHTML=items.map(r=>`<article id="q${r.i+1}"><div class="question-head"><h3>${r.i+1}. ${esc(r.t)}</h3><a class="back back-head" href="#index" aria-label="Back to Index">↑ Index</a></div>${concepts(r)}</article>`).join('');document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.textContent===current);b.setAttribute('aria-pressed',b.textContent===current)});}tabs.forEach(t=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{
   current=t;
